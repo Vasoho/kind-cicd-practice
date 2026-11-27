@@ -1,0 +1,5 @@
+apiVersion: v2
+name: web
+description: Practice chart for CD with Helm
+version: 0.1.0
+

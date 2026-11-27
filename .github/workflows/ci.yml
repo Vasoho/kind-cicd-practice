@@ -1,0 +1,30 @@
+name: CI - Build and Push Docker Image
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "practice/**"
+      - ".github/workflows/ci.yml"
+  workflow_dispatch:
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push Docker image
+        run: |
+          TAG="build-${{ github.run_number }}"
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/practice-web:$TAG ./practice
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/practice-web:$TAG
+          echo "Pushed image: ${{ secrets.DOCKERHUB_USERNAME }}/practice-web:$TAG"

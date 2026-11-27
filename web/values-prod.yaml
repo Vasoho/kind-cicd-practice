@@ -1,0 +1,4 @@
+replicaCount: 2
+image:
+  repository: vasoho6815/practice-web
+  tag: "v1.0"
